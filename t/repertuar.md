@@ -354,16 +354,16 @@ templateEngineOverride: liquid
                   {% assign day_type = "weekday" %}
                 {% endif %}
                 {% if day_key == today_key %}
-                  <a class="ksf-rail-day is-today" data-event-type="{{ day_type }}" href="#d{{ day_key }}" title="Dzisiaj"><span class="ksf-rail-dow">Dziś</span><span class="ksf-rail-num">{{ spektakl.data | date: "%-d" }}</span></a>
+                  <a class="ksf-rail-day is-today" data-event-type="{{ day_type }}" data-dow="{{ wd_short[dw] }}" href="#d{{ day_key }}" title="Dzisiaj"><span class="ksf-rail-dow">Dziś</span><span class="ksf-rail-num">{{ spektakl.data | date: "%-d" }}</span></a>
                 {% else %}
-                  <a class="ksf-rail-day" data-event-type="{{ day_type }}" href="#d{{ day_key }}"><span class="ksf-rail-dow">{{ wd_short[dw] }}</span><span class="ksf-rail-num">{{ spektakl.data | date: "%-d" }}</span></a>
+                  <a class="ksf-rail-day" data-event-type="{{ day_type }}" data-dow="{{ wd_short[dw] }}" href="#d{{ day_key }}"><span class="ksf-rail-dow">{{ wd_short[dw] }}</span><span class="ksf-rail-num">{{ spektakl.data | date: "%-d" }}</span></a>
                 {% endif %}
               {% endif %}
             {% endif %}
           {% endfor %}
         {% endcapture %}
         {% if group_chips contains "ksf-rail-day" %}
-          <span class="ksf-rail-group"><span class="ksf-rail-mon">{{ month_data.title }}</span>{{ group_chips }}</span>
+          <span class="ksf-rail-group" data-month="{{ miesiac }}"><span class="ksf-rail-mon">{{ month_data.title }}</span>{{ group_chips }}</span>
         {% endif %}
       {% endif %}
     {% endfor %}

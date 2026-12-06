@@ -139,21 +139,23 @@ layout: t
   {% endfor %}
   {% assign upcoming_events = upcoming_events | sort: 'data' %}
 
-  {% comment %} Pick the next 3 distinct play titles, in chronological order {% endcomment %}
+  {% comment %} Every distinct upcoming title, in chronological order. Only the
+     first 3 are shown; the rest render `hidden` as spares that
+     t/js/showtime-cutoff.js promotes when an earlier card's shows have passed
+     since the (static) build. {% endcomment %}
   {% assign next_titles = "" | split: "" %}
   {% for event in upcoming_events %}
     {% unless next_titles contains event.tytul %}
-      {% if next_titles.size < 3 %}
-        {% assign next_titles = next_titles | push: event.tytul %}
-      {% endif %}
+      {% assign next_titles = next_titles | push: event.tytul %}
     {% endunless %}
   {% endfor %}
 
-  <div class="row justify-content-center">
+  <div class="row justify-content-center" id="home-upcoming">
     {% for tytul in next_titles %}
-      <div class="col-12 col-md-6 col-lg-4">
-        {% comment %} This play's next few upcoming showtimes (already sorted) {% endcomment %}
-        {% assign play_events = upcoming_events | where: "tytul", tytul | slice: 0, 3 %}
+      <div class="col-12 col-md-6 col-lg-4"{% if forloop.index > 3 %} hidden{% endif %}>
+        {% comment %} This play's upcoming showtimes (already sorted); the card shows
+           the first 3 and folds the rest behind "+N kolejnych terminów". {% endcomment %}
+        {% assign play_events = upcoming_events | where: "tytul", tytul %}
 
         {% comment %} Look up the play in the s2 collection for media/details {% endcomment %}
         {% assign play_video = nil %}
@@ -163,6 +165,11 @@ layout: t
             {% break %}
           {% endif %}
         {% endfor %}
+        {% comment %} A play with no s2 entry gets no details modal, so play_tickets
+           renders no 3-ticket cap / "+N" unfold for it: keep its list short. {% endcomment %}
+        {% unless play_video %}
+          {% assign play_events = play_events | slice: 0, 3 %}
+        {% endunless %}
 
         {% render "play_card.html", title: tytul, s: play_video, events: play_events, show_meta: false, params: "color=white&playsinline=1&rel=0" %}
       </div>
@@ -170,7 +177,7 @@ layout: t
   </div>
 
   {% if next_titles.size == 0 %}
-    <p class="text-center my-4">
+    <p class="text-center my-4" id="home-allpast">
       <i>Brak zaplanowanych spektakli. Zajrzyj do <a href="repertuar.html">Kalendarza</a>.</i>
     </p>
   {% endif %}

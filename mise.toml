@@ -81,6 +81,11 @@ description = "Check HTML/Liquid template formatting without writing (CI-friendl
 depends = ["deps"]
 run = "npm run format:check"
 
+[tasks.test]
+description = "Run the JS regression tests (node:test + jsdom under test/), e.g. t/js/showtime-cutoff.js fixing up a stale static build"
+depends = ["deps"]
+run = "node --test test/*.test.js"
+
 [tasks.dev-tina]
 description = "Serve Eleventy behind the TinaCMS dev server (content editing UI)"
 depends = ["deps"]
