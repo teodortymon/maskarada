@@ -1,6 +1,10 @@
 date: '2019-04-06T22:30:55.000+00:00'
 title: Styczeń
 repertuar:
+  - tytul: Królowa Myszy
+    data: 2027-01-24T12:00:00.000Z
+    link: '-'
+    manual_price: true
   - tytul: Elfy i fabryka prezentów
     data: 2027-01-17T00:00:00.000Z
     link: '-'
