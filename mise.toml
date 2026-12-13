@@ -3,8 +3,8 @@
 # and any new working command must be added back here as a task.
 
 [tools]
-# Node 20 (>= 20.19) satisfies Eleventy's deps and TinaCMS's better-sqlite3.
-node = "20"
+# Node 22: @tinacms/cli >= 3.1 refuses to start on Node < 22 (supports 22.x / 24.x).
+node = "22"
 # uv runs the Biletomat fetch script (PEP-723 inline deps → Playwright).
 uv = "latest"
 

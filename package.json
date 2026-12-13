@@ -43,16 +43,18 @@
   },
   "devDependencies": {
     "@shopify/prettier-plugin-liquid": "^1.10.3",
-    "@tinacms/cli": "^2.5.3",
+    "@tinacms/cli": "^4.0.5",
     "esbuild": "^0.24.0",
     "jsdom": "^29.1.1",
     "nodemon": "^3.0.1",
     "onchange": "^7.1.0",
     "prettier": "^3.9.4",
     "purgecss": "^6.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "sirv-cli": "^2.0.2",
     "stylelint": "^15.10.2",
     "stylelint-config-twbs-bootstrap": "^11.0.1",
-    "tinacms": "^3.10.0"
+    "tinacms": "^3.15.2"
   }
 }
