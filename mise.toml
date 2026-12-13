@@ -47,6 +47,11 @@ description = "Build the real TinaCMS admin SPA into admin/ (index.html + assets
 depends = ["deps"]
 run = "npx tinacms build"
 
+[tasks.tina-schema]
+description = "Regenerate the committed Tina schema (tina/tina-lock.json) locally without Tina Cloud creds. Revert admin/index.html afterwards; it is the local-mode admin."
+depends = ["deps"]
+run = "npx tinacms build --local --skip-cloud-checks"
+
 [tasks.build]
 description = "Build the static site into _site/ (SCSS + modal-only Bootstrap JS + Eleventy, then PurgeCSS trims _site/css/styles.css to used selectors)"
 depends = ["deps"]

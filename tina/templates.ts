@@ -48,6 +48,7 @@ const spektakle = [
   "Mała Syrenka",
   "Warsztaty teatralne",
   "Warsztaty kaligraficzne",
+  "Malutka czarownica",
 ];
 
 export function repertuar_blocksFields() {
