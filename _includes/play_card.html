@@ -17,6 +17,7 @@
     gallery: s.gallery,
     poster: s.poster,
     card_poster: s.card_poster,
+    card_image: s.card_image,
     title: title,
     params: params
   %}
@@ -28,7 +29,12 @@
       {%- endif %}
     </h3>
     {% if show_meta and s %}
-      <p class="pc-meta">{{ s.age }} · {{ s.duration }}</p>
+      {% comment %} A play may not have its age / duration set yet — no stray "·" then. {% endcomment %}
+      {% if s.age and s.duration %}
+        <p class="pc-meta">{{ s.age }} · {{ s.duration }}</p>
+      {% elsif s.age or s.duration %}
+        <p class="pc-meta">{{ s.age | default: s.duration }}</p>
+      {% endif %}
     {% endif %}
     {% if s.headline %}
       <p class="pc-headline">{{ s.headline }}</p>
