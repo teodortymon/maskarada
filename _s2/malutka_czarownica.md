@@ -3,6 +3,9 @@ title: "Malutka czarownica"
 new_premiere: true
 id2: malutka_czarownica
 headline: "Malutka czarownica ma dopiero 127 lat i jedno wielkie marzenie — zatańczyć z dorosłymi czarownicami w Noc Walpurgi. Najpierw jednak musi w rok zostać dobrą czarownicą. Tylko co to właściwie znaczy?"
+poster: lay/img/p/malutka_czarownica_big.jpg
+poster_thumb: lay/img/p/malutka_czarownica_min.jpg
+card_image: lay/img/p/malutka_czarownica_card.jpg
 video:
 credits:
   - role: Tekst

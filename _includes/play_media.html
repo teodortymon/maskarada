@@ -1,7 +1,7 @@
 {% comment %}
   16x9 card media for a play: the YouTube facade when the play has a video,
-  otherwise the first photo from its gallery, otherwise its poster, otherwise
-  the "Wideo wkrótce" placeholder.
+  otherwise its dedicated card image, otherwise the first photo from its
+  gallery, otherwise its poster, otherwise the "Wideo wkrótce" placeholder.
   Params:
     video   - YouTube embed URL from _s2 front matter (optional)
     gallery - the play's `gallery` front-matter object (optional; same shape
@@ -9,12 +9,22 @@
     poster  - the play's `poster` front-matter path (optional)
     card_poster - when true, force the poster onto the card even if the play
               also has a gallery (opt-in; default is gallery-first)
+    card_image - the play's `card_image` front-matter path (optional): a
+              landscape 16x9 picture made for the card, shown whole instead of
+              the top slice of the portrait poster
     title   - play title, used for the play label / alt text
     params  - extra iframe query params passed through to lite_video.html
 {% endcomment %}
 <div class="ratio ratio-16x9">
   {% if video and video != '' %}
     {% render 'lite_video.html', video: video, title: title, params: params %}
+  {% elsif card_image and card_image != '' %}
+    <img
+      class="play-media-img"
+      loading="lazy"
+      src="{{ card_image }}"
+      alt="{{ title }} — plakat spektaklu"
+    >
   {% elsif card_poster and poster and poster != '' %}
     <img
       class="play-media-img"
