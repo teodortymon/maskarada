@@ -173,4 +173,20 @@ export const utcDateTimeUi = {
   component: UtcDateTimeField,
   parse: (value?: string) => value ?? "",
   format: (value?: string) => value ?? "",
+  validate: validateShowtime,
 };
+
+/**
+ * Refuse a showtime left at 00:00. Picking only the date makes joinUtc() store
+ * midnight, which nothing flags: the site then shows "00:00", the Biletomat
+ * link refresh (matching on the exact time) can never attach the ticket link,
+ * and the client-side cutoff hides the show from midnight of its own day. No
+ * performance starts at midnight, so treat it as "time not set".
+ */
+export function validateShowtime(value?: string): string | undefined {
+  const { date, time } = splitUtc(value);
+  if (date && time === "00:00") {
+    return "Ustaw godzinę spektaklu (00:00 oznacza, że godzina nie została wybrana).";
+  }
+  return undefined;
+}
