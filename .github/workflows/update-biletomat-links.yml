@@ -37,9 +37,8 @@ jobs:
           add-paths: _data/spektakle/*.yml
           commit-message: "Update Biletomat ticket links"
           title: "Update Biletomat ticket links"
-          body: |
-            Automated ticket-link refresh from Biletomat (triggered manually).
-
-            Only `_data/spektakle/*.yml` files are changed. Review the diff and
-            merge if the new `link:` values look right.
+          # Written by update_spektakle_links.py: lists added/corrected links and,
+          # crucially, entries it could NOT match (wrong time, manual_price) so
+          # the reviewer sees them instead of a generic "review the diff" note.
+          body-path: _data/spektakle/link_update_report.md
           delete-branch: true

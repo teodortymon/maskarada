@@ -87,9 +87,9 @@ depends = ["deps"]
 run = "npm run format:check"
 
 [tasks.test]
-description = "Run the JS regression tests (node:test + jsdom under test/), e.g. t/js/showtime-cutoff.js fixing up a stale static build"
+description = "Run the regression tests under test/: JS (node:test + jsdom, e.g. t/js/showtime-cutoff.js fixing up a stale static build) and Python (unittest, e.g. the Biletomat link refresh in scripts/update_spektakle_links.py)"
 depends = ["deps"]
-run = "node --test test/*.test.js"
+run = ["node --test test/*.test.js", "python3 -m unittest discover -s test -p 'test_*.py' -v"]
 
 [tasks.dev-tina]
 description = "Serve Eleventy behind the TinaCMS dev server (content editing UI)"
