@@ -17,7 +17,7 @@ repertuar:
   - tytul: Śnieżny show
     data: 2027-01-10T12:00:00.000Z
     link: '-'
-    manual_price: true
+    manual_price: false
   - tytul: Elfy i magia świąt
     data: 2027-01-03T12:00:00.000Z
     link: 'https://biletomat.pl/embedded/rezerwacja/366151'
